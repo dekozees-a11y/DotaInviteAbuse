@@ -64,7 +64,7 @@ namespace DotaInviteAbuse.Services
 			callbackMgr.Subscribe<SteamClient.ConnectedCallback>(OnConnected);
 			callbackMgr.Subscribe<SteamUser.LoggedOnCallback>(OnLoggedOn);
 			callbackMgr.Subscribe<SteamGameCoordinator.MessageCallback>(OnGCMessage);
-			callbackMgr.Subscribe<SteamUser.UpdateMachineAuthCallback>(OnMachineAuth);
+			callbackMgr.Subscribe<SteamUser.MachineAuthCallback>(OnMachineAuth);
 			callbackMgr.Subscribe<SteamClient.DisconnectedCallback>(e =>
 			{
 				if (Disconnected != null)
@@ -72,8 +72,8 @@ namespace DotaInviteAbuse.Services
 			});
 
 			DebugLog.Enabled = true;
-			DebugLog.AddListener(category: "SteamKit", (category, msg) => Log.AppendLine(String.Format("Steam - {0}: {1}", category, msg)));
-			DebugLog.AddListener(category: "SteamKit", (category, msg) => { if (LogUpdated != null) LogUpdated(String.Format("Steam - {0}: {1}", category, msg)); });
+			DebugLog.AddListener((category, msg) => Log.AppendLine(String.Format("Steam - {0}: {1}", category, msg)));
+			DebugLog.AddListener((category, msg) => { if (LogUpdated != null) LogUpdated(String.Format("Steam - {0}: {1}", category, msg)); });
 
 			GCMesage += OnGCMessageWhenDotaLoading;
 
@@ -187,7 +187,7 @@ namespace DotaInviteAbuse.Services
 			}
 		}
 
-		void OnMachineAuth(SteamUser.UpdateMachineAuthCallback callback)
+		void OnMachineAuth(SteamUser.MachineAuthCallback callback)
 		{
 			Debug.WriteLine("Updating sentryfile...");
 
