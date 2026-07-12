@@ -1,4 +1,4 @@
-﻿using SteamKit2;
+using SteamKit2;
 using SteamKit2.GC;
 using SteamKit2.GC.Dota.Internal;
 using SteamKit2.Internal;
@@ -72,8 +72,8 @@ namespace DotaInviteAbuse.Services
 			});
 
 			DebugLog.Enabled = true;
-			DebugLog.AddListener((category, msg) => Log.AppendLine(String.Format("Steam - {0}: {1}", category, msg)));
-			DebugLog.AddListener((category, msg) => { if (LogUpdated != null) LogUpdated(String.Format("Steam - {0}: {1}", category, msg)); });
+			DebugLog.AddListener(category: "SteamKit", (category, msg) => Log.AppendLine(String.Format("Steam - {0}: {1}", category, msg)));
+			DebugLog.AddListener(category: "SteamKit", (category, msg) => { if (LogUpdated != null) LogUpdated(String.Format("Steam - {0}: {1}", category, msg)); });
 
 			GCMesage += OnGCMessageWhenDotaLoading;
 
