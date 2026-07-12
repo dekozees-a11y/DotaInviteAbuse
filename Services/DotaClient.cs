@@ -139,7 +139,7 @@ namespace DotaInviteAbuse.Services
 		}
 		void OnLoggedOn(SteamUser.LoggedOnCallback callback)
 		{
-			LoggedIn(callback);
+			LoggedIn?.Invoke(callback);
 			if (callback.Result != EResult.OK)
 				return;
 
