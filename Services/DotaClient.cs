@@ -64,7 +64,7 @@ namespace DotaInviteAbuse.Services
 			callbackMgr.Subscribe<SteamClient.ConnectedCallback>(OnConnected);
 			callbackMgr.Subscribe<SteamUser.LoggedOnCallback>(OnLoggedOn);
 			callbackMgr.Subscribe<SteamGameCoordinator.MessageCallback>(OnGCMessage);
-			callbackMgr.Subscribe<SteamUser.MachineAuthCallback>(OnMachineAuth);
+			callbackMgr.Subscribe<SteamUser.UpdateMachineAuthCallback>(OnMachineAuth);
 			callbackMgr.Subscribe<SteamClient.DisconnectedCallback>(e =>
 			{
 				if (Disconnected != null)
@@ -187,7 +187,7 @@ namespace DotaInviteAbuse.Services
 			}
 		}
 
-		void OnMachineAuth(SteamUser.MachineAuthCallback callback)
+		void OnMachineAuth(SteamUser.UpdateMachineAuthCallback callback)
 		{
 			Debug.WriteLine("Updating sentryfile...");
 
