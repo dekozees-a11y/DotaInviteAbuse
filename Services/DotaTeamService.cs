@@ -1,4 +1,4 @@
-﻿using SteamKit2;
+using SteamKit2;
 using SteamKit2.GC;
 using SteamKit2.GC.Dota.Internal;
 
@@ -25,9 +25,9 @@ namespace DotaInviteAbuse.Services
 			dota.GCMesage += Dota_GCMesage;
 			messageMap = new Dictionary<uint, Action<object>>
 			{
-				{ ( uint )EDOTAGCMsg.k_EMsgGCToClientTeamsInfo, (r) =>  teamInfo(new ClientGCMsgProtobuf<CMsgDOTATeamsInfo>((IPacketGCMsg)r))},
-				{ ( uint )EDOTAGCMsg.k_EMsgGCEditTeamDetailsResponse, (r) =>  teamEdited(new ClientGCMsgProtobuf<CMsgDOTAEditTeamDetailsResponse>((IPacketGCMsg)r))},
-				{ ( uint )EDOTAGCMsg.k_EMsgGCCreateTeamResponse, (r) =>  teamCreated(new ClientGCMsgProtobuf<CMsgDOTACreateTeamResponse>((IPacketGCMsg)r))},
+				{ ( uint )EDOTAGCMsg.k_EMsgGCToClientTeamsInfo, (r) =>  teamInfo?.Invoke(new ClientGCMsgProtobuf<CMsgDOTATeamsInfo>((IPacketGCMsg)r))},
+				{ ( uint )EDOTAGCMsg.k_EMsgGCEditTeamDetailsResponse, (r) =>  teamEdited?.Invoke(new ClientGCMsgProtobuf<CMsgDOTAEditTeamDetailsResponse>((IPacketGCMsg)r))},
+				{ ( uint )EDOTAGCMsg.k_EMsgGCCreateTeamResponse, (r) =>  teamCreated?.Invoke(new ClientGCMsgProtobuf<CMsgDOTACreateTeamResponse>((IPacketGCMsg)r))},
 			};
 		}
 
