@@ -1,4 +1,5 @@
 using DotaInviteAbuse.Services;
+using SteamKit2;
 
 namespace DotaInviteAbuse
 {
